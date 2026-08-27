@@ -638,7 +638,19 @@
                     <i class="fa-solid fa-circle-user"></i>
                     <span class="menu-text">Voluntariado</span>
                     <span class="menu-badge">{{ $totalVoluntariado ?? 0 }}</span>
+                
                 </a>
+
+                 <li>
+                     <a href="https://mail.google.com/mail/?authuser=saladelecturaceyolokalli@gmail.com#inbox"
+                        target="_blank"
+                        class="menu-item">
+
+                        <i class="fas fa-envelope"></i>
+                        <span class="menu-text">Email</span>
+                    </a>
+                  </li>
+
                 <a href="{{ route('profile.edit') }}" class="menu-item" data-tooltip="Mi Perfil">
                     <i class="fas fa-user-cog"></i>
                     <span class="menu-text">Mi Perfil</span>
@@ -705,12 +717,18 @@
                                     <option value="Prestado">Prestado</option>
                                 </select>
                             </div>
+
+                            <div class="form-group">
+                                <label for="autor" class="form-label">Genero</label>
+                                <input type="text" name="genero" id="genero" class="form-input" required>
+                            </div>
                             
                             <div class="form-group">
                                 <label for="idLibro" class="form-label">ID del Libro</label>
                                 <input type="text" name="idLibro" id="idLibro" class="form-input" required>
                             </div>
                         </div>
+                        
                         
                         <div class="text-center">
                             <button type="submit" class="btn-primary">
@@ -735,7 +753,9 @@
                                         <th>Nombre</th>
                                         <th>Autor</th>
                                         <th>Estatus</th>
+                                        <th>Genero</th>
                                         <th>ID</th>
+                                        <th>Observacion</th>
                                         <th class="text-center">Acciones</th>
                                     </tr>
                                 </thead>
@@ -749,19 +769,21 @@
                                                     {{ $libro->estatus }}
                                                 </span>
                                             </td>
+                                            <td>{{ $libro->genero }}</td>
                                             <td>{{ $libro->idLibro }}</td>
+                                            <td>{{ $libro->Observacion }}</td>
                                             <td>
                                                 <div class="action-buttons">
                                                     <a href="{{ route('libros.edit', $libro) }}" class="btn-edit">
                                                         <i class="fas fa-edit"></i>
-                                                        
+                                                        Editar
                                                     </a>
                                                     <form action="{{ route('libros.destroy', $libro) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este libro?')">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn-delete">
                                                             <i class="fas fa-trash"></i>
-                                                            
+                                                            Eliminar
                                                         </button>
                                                     </form>
                                                 </div>

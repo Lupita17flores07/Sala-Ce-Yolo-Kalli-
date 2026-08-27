@@ -459,7 +459,7 @@
         .sidebar-toggle {
             position: absolute;
             top: 50%;
-            right: -12px;
+            right: 3px;
             transform: translateY(-50%);
             width: 24px;
             height: 24px;
@@ -810,16 +810,29 @@
                     <span class="menu-text">Donaciones</span>
                     <span class="menu-badge">{{ $totalDonaciones ?? 0 }}</span>
                 </a>
-                  <a href="{{ route('voluntariado.index') }}" class="menu-item {{ request()->routeIs('voluntariado*') ? 'active' : '' }}" data-tooltip="Voluntariado">
+                <a href="{{ route('voluntariado.index') }}" class="menu-item {{ request()->routeIs('voluntariado*') ? 'active' : '' }}" data-tooltip="Voluntariado">
                     <i class="fa-solid fa-circle-user"></i>
                     <span class="menu-text">Voluntariado</span>
                     <span class="menu-badge">{{ $totalVoluntariado ?? 0 }}</span>
                 </a>
-                </a>
+
+                <li>
+                     <a href="https://mail.google.com/mail/?authuser=saladelecturaceyolokalli@gmail.com#inbox"
+                        target="_blank"
+                        class="menu-item">
+
+                        <i class="fas fa-envelope"></i>
+                        <span class="menu-text">Email</span>
+                    </a>
+                  </li>
+
                 <a href="{{ route('profile.edit') }}" class="menu-item" data-tooltip="Mi Perfil">
                     <i class="fas fa-user-cog"></i>
                     <span class="menu-text">Mi Perfil</span>
                 </a>
+               
+                
+
                 <form method="POST" action="{{ route('logout') }}" class="d-inline">
                     @csrf
                     <a href="{{ route('logout') }}" class="menu-item" onclick="event.preventDefault(); this.closest('form').submit();" data-tooltip="Cerrar Sesión">
@@ -912,35 +925,6 @@
                         </a>
                     </div>
                 </div>
-
-                <div class="activity-list fade-in-up">
-    <h3 class="section-title">
-        <i class="fas fa-star"></i>
-        Libros Más Prestados
-    </h3>
-
-    @if(isset($librosMasPrestados) && count($librosMasPrestados) > 0)
-        @foreach($librosMasPrestados as $libro)
-            <div class="activity-item">
-                <div class="activity-icon">
-                    <i class="fas fa-book"></i>
-                </div>
-                <div class="activity-content">
-                    <div class="activity-title">{{ $libro->nombre_libro }}</div>
-                    <div class="activity-time">
-                        Prestado {{ $libro->total_prestamos }} veces
-                    </div>
-                </div>
-            </div>
-        @endforeach
-    @else
-        <div class="text-center py-4">
-            <i class="fas fa-book-open text-muted fa-2x mb-3"></i>
-            <p class="text-muted">No hay datos de préstamos todavía</p>
-        </div>
-    @endif
-</div>
-<br>
 
                 <div class="activity-list fade-in-up">
                     <h3 class="section-title">

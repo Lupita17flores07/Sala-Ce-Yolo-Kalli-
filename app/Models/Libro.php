@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Libro extends Model
 {
     use HasFactory;
-    protected $fillable = ['nombre', 'autor', 'estatus', 'idLibro'];
+    protected $fillable = ['nombre', 'autor', 'estatus', 'genero' , 'idLibro', 'Observacion' ];
 
 }

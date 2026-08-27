@@ -9,21 +9,35 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
+use App\Models\Libro;
+use App\Models\Donacion;
+use App\Models\Prestamo;
+use App\Models\Voluntariado;
+
 class ProfileController extends Controller
 {
-    /**
-     * Display the user's profile form.
-     */
     public function edit(Request $request): View
     {
+        $totalLibros = Libro::count();
+
+        $prestamosActivos = Prestamo::where(function ($query) {
+            $query->whereNull('fecha_devolucion')
+                  ->orWhere('fecha_devolucion', '>', now());
+        })->count();
+
+        $totalDonaciones = Donacion::count();
+
+        $totalVoluntariado = Voluntariado::count();
+
         return view('profile.edit', [
             'user' => $request->user(),
+            'totalLibros' => $totalLibros,
+            'prestamosActivos' => $prestamosActivos,
+            'totalDonaciones' => $totalDonaciones,
+            'totalVoluntariado' => $totalVoluntariado,
         ]);
     }
 
-    /**
-     * Update the user's profile information.
-     */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $request->user()->fill($request->validated());
@@ -34,12 +48,10 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit')
+            ->with('success', 'Perfil actualizado correctamente');
     }
 
-    /**
-     * Delete the user's account.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [
@@ -55,6 +67,7 @@ class ProfileController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return Redirect::to('/');
+        return Redirect::to('/')
+            ->with('success', 'Cuenta eliminada correctamente');
     }
 }

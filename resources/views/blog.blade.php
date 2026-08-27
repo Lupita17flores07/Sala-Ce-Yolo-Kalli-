@@ -66,15 +66,25 @@
         }
         
         .logo-container-blog {
-            max-width: 150px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid var(--gold);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            position: relative;
-            z-index: 2;
+    width:150px;
+    height:140px;
+    margin:0 auto 30px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid #D2B48C;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
         }
+        .logo-container-blog img{
+    width:92%;
+    height:92%;
+    object-fit:contain;
+    object-position:center;
+    border-radius:50%;
+}
         
         .section-title {
             color: var(--primary-color);
@@ -619,8 +629,8 @@
         }
         
         .nav-control-luxury {
-            width: 40px;
-            height: 40px;
+            width: 60px;
+            height: 60px;
             top: 50%;
             transform: translateY(-50%);
             background: white;
@@ -642,13 +652,13 @@
         }
         
         .nav-icon-luxury {
-            width: 30px;
-            height: 30px;
+            width: 60px;
+            height: 60px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--primary-color);
-            font-size: 19px;
+            font-size: 1.5rem;
             transition: var(--transition-smooth);
         }
         
@@ -760,7 +770,7 @@
     <section class="hero-section-blog animate-fade-in">
         <div class="container">
             <div class="logo-container-blog">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpXmCEj9iHYloZNifuVV3KNAqhXw8DR5QDgQ&s" 
+                <img src="{{ asset('img/ceyolo1.jpeg') }}" 
                      class="img-fluid rounded-circle" alt="Ce Yolo Kalli">
             </div>
             <h1 class="display-4 fw-bold">¿Qué Hacemos?</h1>
@@ -849,7 +859,7 @@
         </section>
 
         <section class="partner-section">
-            <div class="text-center" ><p1 class="h1"><em>AMIGOS DE LA FUNDACION</p1></em></div>
+            <div class="text-center" ><p1 class="h1"><em>ALIANZAS DE LA SALA</p1></em></div>
 
             <div class="container luxury-carousel-section">
                 <div class="floating-particles" id="particles"></div>
@@ -862,6 +872,10 @@
                         <button type="button" data-bs-target="#luxuryCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
                         <button type="button" data-bs-target="#luxuryCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
                         <button type="button" data-bs-target="#luxuryCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                        <button type="button" data-bs-target="#luxuryCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                        <button type="button" data-bs-target="#luxuryCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+
+
                     </div>
 
                     <div class="carousel-inner">
@@ -918,7 +932,7 @@
                                             <div class="logo-ring"></div>
                                             <div class="logo-ring"></div>
                                             <div class="logo-ring"></div>
-                                            <img src="{{ asset('img/WORLD VISION.jpeg') }}" class="prestige-logo" alt="World Vision">
+                                            <img src="{{ asset('img/F.jpeg') }}" class="prestige-logo" alt="ficcterra">
                                         </div>
                                         
                                         <div class="card-content">
@@ -926,10 +940,10 @@
                                                 <i class="fas fa-child me-2"></i>Infancia y Educación
                                             </span>
                                             <h3 class="partner-name-luxury">
-                                                <span>World  Vision</span>
+                                                <span>Ficcterra</span>
                                             </h3>
                                             <p class="partner-description-luxury">
-                                                Transformando vidas a través de la lectura y la educación, construyendo un futuro mejor para la niñez en comunidades vulnerables.
+                                                Te recibe un Festival que sostiene y expande la palabra de la tierra y las aguas, narrativas  que se mueven desde la magia del encuentro y la acción colectiva
                                             </p>
                                         </div>
                                     </div>
@@ -1034,10 +1048,83 @@
                                                 <i class="fas fa-brain me-2"></i>Pensamiento Crítico
                                             </span>
                                             <h3 class="partner-name-luxury">
-                                                <span>Pensamiento Libre</span> 
+                                                <span>Pensamiento  Libre</span>
                                             </h3>
                                             <p class="partner-description-luxury">
                                                 Donde las ideas encuentran su voz, promoviendo la libertad de expresión y el pensamiento crítico a través de la literatura.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="carousel-glass">
+                                <div class="light-effect"></div>
+                                <div class="carousel-header">
+                                    <div class="carousel-header-decoration">
+                                        <span class="decoration-line"></span>
+                                        <i class="fas fa-star decoration-icon"></i>
+                                        <span class="decoration-line"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="prestige-card">
+                                    <div class="card-media">
+                                        <div class="logo-frame">
+                                            <div class="logo-ring"></div>
+                                            <div class="logo-ring"></div>
+                                            <div class="logo-ring"></div>
+                                            <img src="{{ asset('img/EV.jpeg') }}" class="prestige-logo" alt="Erase una vez el festival">
+                                        </div>
+                                        
+                                        <div class="card-content">
+                                            <span class="partner-category">
+                                                <i class="fas fa-brain me-2"></i>Pensamiento Crítico
+                                            </span>
+                                            <h3 class="partner-name-luxury">
+                                                <span>Erase una vez el festival</span>  
+                                            </h3>
+                                            <p class="partner-description-luxury">
+                                                A veces la palabra dicha no alcanza para reflejar todo lo que queremos
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="carousel-glass">
+                                <div class="light-effect"></div>
+                                <div class="carousel-header">
+                                    <div class="carousel-header-decoration">
+                                        <span class="decoration-line"></span>
+                                        <i class="fas fa-star decoration-icon"></i>
+                                        <span class="decoration-line"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="prestige-card">
+                                    <div class="card-media">
+                                        <div class="logo-frame">
+                                            <div class="logo-ring"></div>
+                                            <div class="logo-ring"></div>
+                                            <div class="logo-ring"></div>
+                                            <img src="{{ asset('img/palo.jpeg') }}" class="prestige-logo" alt="Taller cine comunitario Palomitas ">
+                                        </div>
+
+                            
+                                        <div class="card-content">
+                                            <span class="partner-category">
+                                                <i class="fas fa-brain me-2"></i>Pensamiento Crítico
+                                            </span>
+                                            <h3 class="partner-name-luxury">
+                                                <span>Taller cine comunitario  Palomitas</span> 
+                                            </h3>
+                                            <p class="partner-description-luxury">
+                                                Donde las infancias imaginan, crean y cuentan su mundo a través del cine.
                                             </p>
                                         </div>
                                     </div>

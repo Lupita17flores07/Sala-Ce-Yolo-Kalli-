@@ -77,7 +77,7 @@ public function prestamo(Request $request)
     $libros = Libro::when($busqueda, function ($query, $busqueda) {
         return $query->where('nombre', 'like', "%{$busqueda}%")
                      ->orWhere('autor', 'like', "%{$busqueda}%");
-    })->get();
+    })->paginate(10);
 
     foreach ($libros as $libro) {
 
@@ -87,6 +87,15 @@ public function prestamo(Request $request)
 
         $libro->estatus = $prestado ? 'Prestado' : 'Disponible';
     }
+
+if ($request->ajax()) {
+    return response()->json([
+        'tabla' => view(
+            'partials.tabla-libros',
+            compact('libros', 'busqueda')
+        )->render()
+    ]);
+}
 
     return view('prestamo', compact('libros', 'busqueda'));
 }

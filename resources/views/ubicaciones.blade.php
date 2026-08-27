@@ -35,14 +35,27 @@
             border-radius: 0 0 20px 20px;
         }
         
-        .logo-container-location {
-            max-width: 150px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid var(--secondary-color);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
+.logo-container-location {
+    width:160px;
+    height:160px;
+    margin:0 auto 50px;
+    border-radius:50%;
+    overflow:hidden;
+    border:4px solid #D2B48C;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-container-location img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    display: block;
+}
         
         .section-title {
             color: var(--primary-color);
@@ -167,8 +180,7 @@
     <section class="hero-section-location animate-fade-in">
         <div class="container">
             <div class="logo-container-location">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpXmCEj9iHYloZNifuVV3KNAqhXw8DR5QDgQ&s" 
-                     class="img-fluid rounded-circle" alt="Ce Yolo Kalli">
+                <img src="{{ asset('img/yolo.jpeg') }}" alt="Ce Yolo Kalli">
             </div>
             <h1 class="display-4 fw-bold">Nuestras Ubicaciones</h1>
             <p class="lead fs-4">Encuentra nuestro espacio de lectura</p>

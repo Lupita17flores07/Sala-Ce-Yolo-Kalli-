@@ -16,7 +16,9 @@ return new class extends Migration
             $table->string('nombre');
             $table->string('autor');
             $table->string('estatus'); 
+            $table->string('genero'); 
             $table->string('idLibro')->unique(); 
+            $table->string('Observacion'); 
             $table->timestamps();
         });
     }

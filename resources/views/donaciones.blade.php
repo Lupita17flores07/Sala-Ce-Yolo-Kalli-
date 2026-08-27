@@ -173,7 +173,7 @@
     <section class="hero-section-donations animate-fade-in">
         <div class="container">
             <div class="logo-container-donations">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpXmCEj9iHYloZNifuVV3KNAqhXw8DR5QDgQ&s" 
+                <img src="{{ asset('img/yolo.jpeg') }}" 
                      class="img-fluid rounded-circle" alt="Ce Yolo Kalli">
             </div>
             <h1 class="display-4 fw-bold">Donaciones</h1>

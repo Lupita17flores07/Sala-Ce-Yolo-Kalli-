@@ -220,10 +220,10 @@
                 </div>
                 <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
                     <p class="mb-1">
-                        <i class="fas fa-map-marker-alt me-2"></i>Secundaria Técnica Agropecuaria #54, Zongolica, Veracruz
+                        <i class="fas fa-map-marker-alt me-2"></i>Zongolica, Veracruz
                     </p>
                     <p class="mb-0">
-                        <i class="fas fa-clock me-2"></i>Lunes a Viernes: 3:00 PM - 6:00 PM | Sábados: 10:00 AM - 2:00 PM
+                        <i class="fas fa-clock me-2"></i>Lunes a Viernes: 9:00 am - 2:00 pm 
                     </p>
                 </div>
             </div>

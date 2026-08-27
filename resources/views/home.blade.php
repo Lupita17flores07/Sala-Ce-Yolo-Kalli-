@@ -34,14 +34,27 @@
             margin-bottom: 50px;
         }
         
-        .logo-container {
-            max-width: 200px;
-            margin: 0 auto 30px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 5px solid var(--secondary-color);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
+.logo-container{
+    width:240px;
+    height:220px;
+    margin:0 auto 30px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid #D2B48C;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-container img{
+    width:92%;
+    height:92%;
+    object-fit:contain;
+    object-position:center;
+    border-radius:50%;
+}
         
         .section-title {
             color: var(--primary-color);
@@ -163,7 +176,7 @@
     <section class="hero-section animate-fade-in">
         <div class="container">
             <div class="logo-container">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpXmCEj9iHYloZNifuVV3KNAqhXw8DR5QDgQ&s" 
+                <img src="{{ asset('img/ceyolo1.jpeg') }}" 
                      class="img-fluid rounded-circle" alt="Ce Yolo Kalli">
             </div>
             <h1 class="display-4 fw-bold">Ce Yolo Kalli</h1>

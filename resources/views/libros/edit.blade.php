@@ -83,10 +83,20 @@
                         <option value="Prestado" {{ $libro->estatus === 'Prestado' ? 'selected' : '' }}>Prestado</option>
                     </select>
                 </div>
+
+                <div class="mb-3">
+                    <label for="autor" class="form-label">Genero</label>
+                    <input type="text" name="genero" id="genero" class="form-control" value="{{ $libro->genero }}" required>
+                </div>
                 
                 <div class="mb-3">
                     <label for="idLibro" class="form-label">ID del Libro</label>
                     <input type="text" name="idLibro" id="idLibro" class="form-control" value="{{ $libro->idLibro }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="autor" class="form-label">Observacion</label>
+                    <input type="text" name="Observacion" id="Observacion" class="form-control" value="{{ $libro->Observacion }}" required>
                 </div>
                 
                 <div class="d-flex gap-2 justify-content-end">

@@ -534,7 +534,7 @@
         .sidebar-toggle {
             position: absolute;
             top: 50%;
-            right: -12px;
+            right: 3px;
             transform: translateY(-50%);
             width: 24px;
             height: 24px;
@@ -673,7 +673,19 @@
                    <i class="fa-solid fa-circle-user"></i>
                     <span class="menu-text">Voluntariado</span>
                     <span class="menu-badge">{{ $totalVoluntariado ?? 0 }}</span>
+
+                
                 </a>
+                 <li>
+                     <a href="https://mail.google.com/mail/?authuser=saladelecturaceyolokalli@gmail.com#inbox"
+                        target="_blank"
+                        class="menu-item">
+
+                        <i class="fas fa-envelope"></i>
+                        <span class="menu-text">Email</span>
+                    </a>
+                  </li>
+
                 <a href="{{ route('profile.edit') }}" class="menu-item" data-tooltip="Mi Perfil">
                     <i class="fas fa-user-cog"></i>
                     <span class="menu-text">Mi Perfil</span>

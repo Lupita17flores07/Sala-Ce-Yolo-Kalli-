@@ -36,13 +36,26 @@
         }
         
         .logo-container-loan {
-            max-width: 150px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid var(--secondary-color);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    width:150px;
+    height:140px;
+    margin:0 auto 30px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid #D2B48C;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
         }
+
+        .logo-container-loan img{
+    width:92%;
+    height:92%;
+    object-fit:contain;
+    object-position:center;
+    border-radius:50%;
+}
         
         .section-title {
             color: var(--primary-color);
@@ -210,7 +223,7 @@
     <section class="hero-section-loan animate-fade-in">
         <div class="container">
             <div class="logo-container-loan">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpXmCEj9iHYloZNifuVV3KNAqhXw8DR5QDgQ&s" 
+                <img src="{{ asset('img/ceyolo1.jpeg') }}" 
                      class="img-fluid rounded-circle" alt="Ce Yolo Kalli">
             </div>
             <h1 class="display-4 fw-bold">Préstamo de Libros</h1>
@@ -267,38 +280,36 @@
             </div>
         </section>
 
-        
+                <section class="my-5" id="buscador-libros">
 
-               <section class="my-5" id="buscador-libros">
+<h2 class="section-title text-center">Catálogo de Libros Disponibles</h2>
 
-                <h2 class="section-title text-center">Catálogo de Libros Disponibles</h2>
+<div class="row mb-4">
+<div class="col-md-8 mx-auto">
 
-                <div class="row mb-4">
-                <div class="col-md-8 mx-auto">
+<form action="{{ route('prestamop') }}#buscador-libros" method="GET" class="search-box">
+<div class="input-group">
 
-                <form action="{{ route('prestamop') }}#buscador-libros" method="GET" class="search-box">
-                <div class="input-group">
+<input type="text"
+name="busqueda"
+id="buscadorLibros"
+value="{{ $busqueda ?? '' }}"
+class="form-control buscador-input"
+placeholder="🔎 Buscar libro o autor...">
 
-                    <input type="text"
-                    name="busqueda"
-                    id="buscadorLibros"
-                    value="{{ $busqueda ?? '' }}"
-                    class="form-control buscador-input"
-                    placeholder="🔎 Buscar libro o autor...">
+<button type="submit" class="btn btn-custom buscador-btn">
+<i class="fas fa-search"></i> Buscar
+</button>
 
-                    <button type="submit" class="btn btn-custom buscador-btn">
-                    <i class="fas fa-search"></i> Buscar
-                    </button>
+</div>
+</form>
 
-                    </div>
-                    </form>
+<div class="text-center mt-2">
+<small id="contadorResultados" class="text-muted"></small>
+</div>
 
-                    <div class="text-center mt-2">
-                    <small id="contadorResultados" class="text-muted"></small>
-                    </div>
-
-                    </div>
-                    </div>
+</div>
+</div>
 
 
 <style>
@@ -399,7 +410,7 @@ color:var(--primary-color);
 <div class="row">
 <div class="col-12">
 
-@if($libros->isEmpty())
+@if($libros->count() == 0)
 
 <div class="text-center py-4">
 <i class="fas fa-book fa-3x text-muted mb-3"></i>
@@ -410,42 +421,10 @@ color:var(--primary-color);
 
 <div class="table-responsive">
 
-<table class="table table-hover table-custom">
+<div id="contenedorTabla">
+@include('partials.tabla-libros')
+</div>
 
-<thead>
-<tr>
-<th><i class="fas fa-book me-2"></i>Nombre</th>
-<th><i class="fas fa-user-edit me-2"></i>Autor</th>
-<th><i class="fas fa-info-circle me-2"></i>Estatus</th>
-<th><i class="fas fa-fingerprint me-2"></i>ID Libro</th>
-</tr>
-</thead>
-
-<tbody id="tablaLibros">
-
-@foreach($libros as $libro)
-
-<tr>
-
-<td class="col-nombre" data-label="Nombre">{{ $libro->nombre }}</td>
-
-<td class="col-autor" data-label="Autor">{{ $libro->autor }}</td>
-
-<td data-label="Estatus">
-<span class="badge {{ $libro->estatus == 'Disponible' ? 'bg-success' : 'bg-warning' }}">
-{{ $libro->estatus }}
-</span>
-</td>
-
-<td data-label="ID Libro"><code>{{ $libro->idLibro }}</code></td>
-
-</tr>
-
-@endforeach
-
-</tbody>
-
-</table>
 
 </div>
 
@@ -457,77 +436,9 @@ color:var(--primary-color);
 </section>
 
 
-<script>
-
-const buscador = document.getElementById("buscadorLibros");
-const filas = document.querySelectorAll("#tablaLibros tr");
-const contador = document.getElementById("contadorResultados");
-
-function limpiarHighlight(texto){
-return texto.replace(/<mark>|<\/mark>/g,"");
-}
-
-function resaltar(texto,busqueda){
-let regex = new RegExp("("+busqueda+")","gi");
-return texto.replace(regex,"<mark>$1</mark>");
-}
-
-buscador.addEventListener("keyup", function(){
-
-let texto = buscador.value.toLowerCase();
-let visibles = 0;
-
-filas.forEach(function(fila){
-
-let nombreCelda = fila.querySelector(".col-nombre");
-let autorCelda = fila.querySelector(".col-autor");
-
-let nombreOriginal = limpiarHighlight(nombreCelda.innerHTML);
-let autorOriginal = limpiarHighlight(autorCelda.innerHTML);
-
-let nombre = nombreOriginal.toLowerCase();
-let autor = autorOriginal.toLowerCase();
-
-if(nombre.includes(texto) || autor.includes(texto)){
-
-fila.style.display = "";
-visibles++;
-
-if(texto.length > 0){
-
-nombreCelda.innerHTML = resaltar(nombreOriginal,texto);
-autorCelda.innerHTML = resaltar(autorOriginal,texto);
-
-}else{
-
-nombreCelda.innerHTML = nombreOriginal;
-autorCelda.innerHTML = autorOriginal;
-
-}
-
-}else{
-
-fila.style.display = "none";
-
-}
-
-});
-
-contador.textContent = visibles + " libro(s) encontrados";
-
-});
-
-if(window.location.hash === "#buscador-libros"){
-document.querySelector("#buscador-libros").scrollIntoView({
-behavior:"smooth"
-});
-}
-
-</script>
-    </div>
 
 
-<section class="my-5">
+        <section class="my-5">
             <h2 class="section-title text-center">Solicitar Préstamo</h2>
             <div class="row">
                 <div class="col-md-8 mx-auto">
@@ -581,49 +492,44 @@ behavior:"smooth"
                         @endif
                     </div>
                 </div>
-                </div>
-        </section> 
+            </div>
+        </section>
+
+
+
 
 <script>
-const form = document.getElementById("formPrestamo");
 
-form.addEventListener("submit", function(e){
+const buscador=document.getElementById('buscadorLibros');
 
-    
-    e.preventDefault();
+buscador.addEventListener('keyup',function(){
 
-    
-    const datos = new FormData(form);
+let texto=this.value;
 
-   
-    fetch(form.action, {
-        method: "POST",
-        body: datos,
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
-        }
-    })
-    .then(response => response.text())
-    .then(data => {
+fetch(`/prestamo?busqueda=${texto}`,{
+headers:{
+'X-Requested-With':'XMLHttpRequest'
+}
+})
+.then(response=>response.json())
+.then(data=>{
 
-        alert("Préstamo solicitado correctamente");
-
-     
-        form.reset();
-
-        window.scrollTo({
-            top: form.offsetTop - 100,
-            behavior: "smooth"
-        });
-
-    })
-    .catch(error => {
-        console.error(error);
-        alert("Error al enviar");
-    });
+document.getElementById('contenedorTabla').innerHTML=data.tabla;
 
 });
+
+});
+
+if(window.location.hash=="#buscador-libros"){
+document.querySelector("#buscador-libros")
+.scrollIntoView({
+behavior:"smooth"
+});
+}
+
 </script>
+
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>

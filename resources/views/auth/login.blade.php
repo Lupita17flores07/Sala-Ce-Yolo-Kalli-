@@ -71,11 +71,11 @@
         }
         
         .logo {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
+            width: 145px;
+            height: 135px;
+            border-radius: 35%;
             border: 4px solid var(--secondary-color);
-            margin: 0 auto 20px;
+            margin: 0 auto 50px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
         
@@ -269,10 +269,9 @@
 <body>
     <div class="login-container">
         <div class="row g-0">
-            <!-- Lado izquierdo - Información -->
             <div class="col-lg-6 login-left">
                 <div class="logo-container">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpXmCEj9iHYloZNifuVV3KNAqhXw8DR5QDgQ&s" 
+                    <img src="{{ asset('img/ceyolo1.jpeg') }}" 
                          alt="Ce Yolo Kalli" class="logo">
                     <h2 class="mt-3">Ce Yolo Kalli</h2>
                     <p class="mb-0">Sala de Lectura</p>
@@ -311,7 +310,6 @@
                 </ul>
             </div>
             
-            <!-- Lado derecho - Formulario -->
             <div class="col-lg-6 login-right">
                 <x-guest-layout>
                     <div class="welcome-text">
@@ -319,13 +317,11 @@
                         <p>Ingresa tus credenciales para acceder al sistema</p>
                     </div>
 
-                    <!-- Session Status -->
                     <x-auth-session-status class="session-status" :status="session('status')" />
 
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
 
-                        <!-- Email Address -->
                         <div class="form-group-custom">
                             <label class="form-label-custom" for="email">
                                 <i class="fas fa-envelope me-2"></i>Correo Electrónico
@@ -345,7 +341,6 @@
                             <x-input-error :messages="$errors->get('email')" class="error-message" />
                         </div>
 
-                        <!-- Password -->
                         <div class="form-group-custom">
                             <label class="form-label-custom" for="password">
                                 <i class="fas fa-lock me-2"></i>Contraseña
@@ -363,7 +358,6 @@
                             <x-input-error :messages="$errors->get('password')" class="error-message" />
                         </div>
 
-                        <!-- Remember Me -->
                         <div class="remember-forgot">
                             <div class="remember-me">
                                 <input id="remember_me" 

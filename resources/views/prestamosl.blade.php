@@ -518,7 +518,7 @@
         .sidebar-toggle {
             position: absolute;
             top: 50%;
-            right: -12px;
+            right: 3px;
             transform: translateY(-50%);
             width: 24px;
             height: 24px;
@@ -667,7 +667,19 @@
                     <i class="fa-solid fa-circle-user"></i>
                     <span class="menu-text">Voluntariado</span>
                     <span class="menu-badge">{{ $totalVoluntariado ?? 0 }}</span>
+                
                 </a>
+
+                 <li>
+                     <a href="https://mail.google.com/mail/?authuser=saladelecturaceyolokalli@gmail.com#inbox"
+                        target="_blank"
+                        class="menu-item">
+
+                        <i class="fas fa-envelope"></i>
+                        <span class="menu-text">Email</span>
+                    </a>
+                  </li>
+
                 <a href="{{ route('profile.edit') }}" class="menu-item" data-tooltip="Mi Perfil">
                     <i class="fas fa-user-cog"></i>
                     <span class="menu-text">Mi Perfil</span>
@@ -874,21 +886,21 @@
                                                             @method('PUT')
                                                             <button type="submit" class="btn-devolver" onclick="return confirm('¿Marcar este préstamo como devuelto?')">
                                                                 <i class="fas fa-check"></i>
-                                                                Devolver
+                                                                
                                                             </button>
                                                         </form>
                                                     @endif
                                                     
                                                     <a href="{{ route('prestamosl_edit', $prestamo->id) }}" class="btn-edit">
                                                         <i class="fas fa-edit"></i>
-                                                        Editar
+                                                        
                                                     </a>
                                                     <form action="{{ route('prestamosl.destroy', $prestamo->id) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este préstamo?')">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn-delete">
                                                             <i class="fas fa-trash"></i>
-                                                            Eliminar
+                                                          
                                                         </button>
                                                     </form>
                                                 </div>
@@ -991,21 +1003,21 @@
                                             @method('PUT')
                                             <button type="submit" class="btn-devolver" onclick="return confirm('¿Marcar este préstamo como devuelto?')">
                                                 <i class="fas fa-check"></i>
-                                                Devolver
+                                               
                                             </button>
                                         </form>
                                     @endif
                                     
                                     <a href="{{ route('prestamosl_edit', $prestamo->id) }}" class="btn-edit">
                                         <i class="fas fa-edit"></i>
-                                        Editar
+                                        
                                     </a>
                                     <form action="{{ route('prestamosl.destroy', $prestamo->id) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este préstamo?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn-delete">
                                             <i class="fas fa-trash"></i>
-                                            Eliminar
+                                            
                                         </button>
                                     </form>
                                 </div>
